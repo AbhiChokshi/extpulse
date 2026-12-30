@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.4
+- **Intraday Trend Chart Time Axis:** Fixed a formatting bug where `series[i].day.slice(5)` erased 5-character `HH:MM` intraday timestamps on the **Combined Reach & Store Trend** horizontal axis. Now displays crisp `HH:MM` labels (or `MM-DD HH:MM` across multiple days, and `MM-DD` for daily snapshots) with aligned baseline tick marks and full date+time hover tooltips.
+
 ## 0.1.3
 - **Guided GitHub Token Setup:** Clicking **`Set Token`** (or running `ExtPulse: Set Optional GitHub Token (Keychain)`) now offers a 3-option picker (**Open GitHub & Show Steps**, **Paste Existing Token**, **Read Step-by-Step Guide**), opens a clear in-editor Markdown guide covering the `All/Only select repositories` catch and exact read-only permissions (`Administration: Read`, `Actions: Read`, `Metadata: Read`), and auto-refreshes immediately after saving. Added **`Steps`** button right in the rate-limit banner and **History & Export** tab plus full instructions in `README.md`.
 

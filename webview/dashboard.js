@@ -115,14 +115,59 @@
     </svg>`;
   }
 
+  function formatTrendAxisLabel(point, showDate) {
+    if (!point) return '';
+    const day = String(point.day || '');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(day)) return day.slice(5);
+    const tsMs = point.ts ? Date.parse(point.ts) : NaN;
+    if (Number.isFinite(tsMs)) {
+      const dt = new Date(tsMs);
+      const hh = String(dt.getHours()).padStart(2, '0');
+      const mm = String(dt.getMinutes()).padStart(2, '0');
+      if (showDate) {
+        const mo = String(dt.getMonth() + 1).padStart(2, '0');
+        const da = String(dt.getDate()).padStart(2, '0');
+        return `${mo}-${da} ${hh}:${mm}`;
+      }
+      return `${hh}:${mm}`;
+    }
+    return day;
+  }
+
+  function formatTrendTooltipTime(point) {
+    if (!point) return '';
+    const day = String(point.day || '');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(day)) return day;
+    const tsMs = point.ts ? Date.parse(point.ts) : NaN;
+    if (Number.isFinite(tsMs)) {
+      const dt = new Date(tsMs);
+      const mo = String(dt.getMonth() + 1).padStart(2, '0');
+      const da = String(dt.getDate()).padStart(2, '0');
+      const hh = String(dt.getHours()).padStart(2, '0');
+      const mm = String(dt.getMinutes()).padStart(2, '0');
+      return `${mo}-${da} ${hh}:${mm}`;
+    }
+    return day;
+  }
+
   function trendChartSvg(series) {
-    const w = 680, h = 215, padL = 48, padR = 64, padT = 18, padB = 30;
+    const w = 680, h = 222, padL = 48, padR = 64, padT = 18, padB = 36;
     if (!series || series.length === 0) {
       return `<div class="empty p-compact"><h3>No snapshots yet</h3><span>Click Refresh to capture your first baseline.</span></div>`;
     }
     const maxVal = Math.max(10, ...series.flatMap((s) => [s.reach, s.ms, s.ov, s.ghRel]));
     const xAt = (i) => series.length === 1 ? (padL + (w - padL - padR) / 2) : padL + (i / (series.length - 1)) * (w - padL - padR);
     const yAt = (v) => padT + (1 - (Number(v) || 0) / maxVal) * (h - padT - padB);
+    const axisY = h - padB;
+
+    const uniqueDates = new Set(series.map((s) => {
+      if (!s || /^\d{4}-\d{2}-\d{2}$/.test(String(s.day || ''))) return '';
+      const ms = s.ts ? Date.parse(s.ts) : NaN;
+      if (!Number.isFinite(ms)) return '';
+      const d = new Date(ms);
+      return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    }).filter(Boolean));
+    const showDate = uniqueDates.size > 1;
 
     const gridLines = [0, 0.25, 0.5, 0.75, 1].map((t) => {
       const y = padT + (1 - t) * (h - padT - padB);
@@ -142,25 +187,29 @@
       if (series.length === 1) {
         const cx = xAt(0), cy = yAt(series[0][key]);
         const val = series[0][key];
-        return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="${color}" stroke="#0f172a" stroke-width="1.2"><title>${esc(series[0].day)} ${label}: ${fmt(val)}</title></circle>
+        return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="${color}" stroke="#0f172a" stroke-width="1.2"><title>${esc(formatTrendTooltipTime(series[0]))} · ${label}: ${fmt(val)}</title></circle>
           <text x="${(cx + 10).toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" fill="${color}" font-size="10" font-weight="600">${esc(label)}: ${fmt(val)}</text>`;
       }
       const d = series.map((s, i) => `${i === 0 ? 'M' : 'L'}${xAt(i).toFixed(1)},${yAt(s[key]).toFixed(1)}`).join(' ');
-    const dots = series.length <= 24
-      ? series.map((s, i) => `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(s[key]).toFixed(1)}" r="3.4" fill="${color}" stroke="#0f172a" stroke-width="1"><title>${esc(s.day)} · ${label}: ${fmt(s[key])}</title></circle>`).join('')
-      : '';
+      const dots = series.length <= 24
+        ? series.map((s, i) => `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(s[key]).toFixed(1)}" r="3.4" fill="${color}" stroke="#0f172a" stroke-width="1"><title>${esc(formatTrendTooltipTime(s))} · ${label}: ${fmt(s[key])}</title></circle>`).join('')
+        : '';
       const last = series[series.length - 1];
       const ly = yAt(last[key]);
       return `<path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${dots}
         <text x="${(w - padR + 6).toFixed(1)}" y="${(ly + 3).toFixed(1)}" fill="${color}" font-size="9.5" font-weight="600">${fmt(last[key])}</text>`;
     };
 
-    const labelIdxs = series.length <= 6
+    const maxTicks = showDate ? 4 : 5;
+    const labelIdxs = series.length <= maxTicks
       ? series.map((_, i) => i)
-      : [0, Math.floor((series.length - 1) / 3), Math.floor(((series.length - 1) * 2) / 3), series.length - 1];
-    const xLabels = [...new Set(labelIdxs)].map((i) =>
-      `<text x="${xAt(i).toFixed(1)}" y="${h - 8}" text-anchor="middle" fill="#94a3b8" font-size="10">${esc(series[i].day.slice(5))}</text>`
-    ).join('');
+      : Array.from({ length: maxTicks }, (_, k) => Math.round((k * (series.length - 1)) / (maxTicks - 1)));
+    const xLabels = [...new Set(labelIdxs)].map((i) => {
+      const x = xAt(i).toFixed(1);
+      const lbl = formatTrendAxisLabel(series[i], showDate);
+      return `<line x1="${x}" y1="${axisY.toFixed(1)}" x2="${x}" y2="${(axisY + 4).toFixed(1)}" stroke="rgba(148,163,184,0.35)" stroke-width="1"/>
+        <text x="${x}" y="${h - 12}" text-anchor="middle" fill="#94a3b8" font-size="10">${esc(lbl)}</text>`;
+    }).join('');
 
     return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Combined reach trend chart">
       ${gridLines}

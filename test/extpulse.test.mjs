@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
 
@@ -166,4 +169,49 @@ test('buildBadgesMarkdown, buildCsv, detectAlerts, and buildTrackerFiles output 
   assert.equal(cfg.targets[0].extensionId, 'abofficial.pixel-studio');
   // Validate workflow YAML indentation sanity and JS collector script isn't empty/broken
   assert.doesNotThrow(() => new vm.Script(files['scripts/extpulse-track.mjs'].replace(/^#!.*\n/, '').replace(/^import .*$/gm, '').replace(/\bawait\b/g, '')));
+});
+
+test('trendChartSvg renders intraday HH:MM, multi-day MM-DD HH:MM, and daily MM-DD axis labels without inline styles', () => {
+  const dashSrc = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../webview/dashboard.js'), 'utf8');
+  assert.equal(/style="/i.test(dashSrc), false, 'dashboard.js must not emit inline style attributes under strict CSP');
+  const start = dashSrc.indexOf('function formatTrendAxisLabel(');
+  const end = dashSrc.indexOf('function svgShareBar(');
+  assert.ok(start > 0 && end > start);
+  const fnBlock = dashSrc.slice(start, end);
+  const sandbox = {
+    fmt: (n) => String(Math.round(Number(n) || 0)),
+    esc: (s) => String(s),
+    Date,
+    Math,
+    Number,
+    String,
+    Set,
+    Array,
+  };
+  vm.runInNewContext(`${fnBlock}\nthis.trendChartSvg = trendChartSvg;`, sandbox);
+
+  const sameDay = [
+    { day: '14:15', ts: new Date(2026, 11, 30, 14, 15).toISOString(), reach: 100, ms: 20, ov: 75, ghRel: 5 },
+    { day: '15:48', ts: new Date(2026, 11, 30, 15, 48).toISOString(), reach: 255, ms: 59, ov: 191, ghRel: 5 },
+  ];
+  const svgIntra = sandbox.trendChartSvg(sameDay);
+  assert.ok(svgIntra.includes('>14:15</text>'));
+  assert.ok(svgIntra.includes('>15:48</text>'));
+  assert.ok(svgIntra.includes('12-30 15:48 · Reach: 255'));
+
+  const multiDay = [
+    { day: '23:10', ts: new Date(2026, 11, 29, 23, 10).toISOString(), reach: 80, ms: 10, ov: 65, ghRel: 5 },
+    { day: '15:48', ts: new Date(2026, 11, 30, 15, 48).toISOString(), reach: 255, ms: 59, ov: 191, ghRel: 5 },
+  ];
+  const svgMulti = sandbox.trendChartSvg(multiDay);
+  assert.ok(svgMulti.includes('>12-29 23:10</text>'));
+  assert.ok(svgMulti.includes('>12-30 15:48</text>'));
+
+  const daily = [
+    { day: '2026-12-28', ts: '2026-12-28T00:00:00Z', reach: 50, ms: 10, ov: 40, ghRel: 0 },
+    { day: '2026-12-30', ts: '2026-12-30T00:00:00Z', reach: 255, ms: 59, ov: 191, ghRel: 5 },
+  ];
+  const svgDaily = sandbox.trendChartSvg(daily);
+  assert.ok(svgDaily.includes('>12-28</text>'));
+  assert.ok(svgDaily.includes('>12-30</text>'));
 });
