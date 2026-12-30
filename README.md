@@ -8,6 +8,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 [![Deps](https://img.shields.io/badge/deps-0-brightgreen.svg)](package.json)
 [![IDEs](https://img.shields.io/badge/IDEs-VS%20Code%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Kiro-a78bfa.svg)](#install)
+[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/i/abofficial.extpulse?label=VS%20Code%20Marketplace&color=38bdf8)](https://marketplace.visualstudio.com/items?itemName=abofficial.extpulse)
+[![Open VSX](https://img.shields.io/open-vsx/dt/abofficial/extpulse?label=Open%20VSX&color=a78bfa)](https://open-vsx.org/extension/abofficial/extpulse)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=github)](https://github.com/sponsors/AbhiChokshi)
 
 </div>
@@ -40,12 +42,19 @@ Publisher stats are scattered across five different dashboards — VS Code Marke
 
 ## Install
 
+Search **`ExtPulse`** (or **`abofficial.extpulse`**) directly inside your IDE's **Extensions** tab (`Ctrl+Shift+X` / `Cmd+Shift+X`) — or install from the store:
+
+- **VS Code:** [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=abofficial.extpulse)
+- **Antigravity IDE, Cursor, Windsurf, Kiro & VSCodium:** [Open VSX Registry](https://open-vsx.org/extension/abofficial/extpulse)
+
+Or build and install manually from source:
+
 ```bash
 npm test          # runs unit & tracker generator tests
 npm run package   # outputs extpulse-0.1.2.vsix (0 runtime deps)
 ```
 
-Extensions → `...` → **Install from VSIX…** → `extpulse-0.1.2.vsix` (works on VS Code, Antigravity IDE, Cursor, Windsurf, Kiro, and VSCodium).
+Extensions → `...` → **Install from VSIX…** → `extpulse-0.1.2.vsix`.
 
 ## Support
 
