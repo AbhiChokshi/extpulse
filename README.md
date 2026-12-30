@@ -4,7 +4,7 @@
 
 **One unified, zero-dependency analytics cockpit for VS Code Marketplace, Open VSX Registry, GitHub Repos & Releases, npm, and PyPI — with local historical snapshots, version drift radar, publisher health score, README badge generator, and a 1-click daily GitHub Actions tracker.**
 
-[![Version](https://img.shields.io/badge/version-0.1.2-38bdf8.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.3-38bdf8.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 [![Deps](https://img.shields.io/badge/deps-0-brightgreen.svg)](package.json)
 [![IDEs](https://img.shields.io/badge/IDEs-VS%20Code%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Kiro-a78bfa.svg)](#install)
@@ -51,10 +51,22 @@ Or build and install manually from source:
 
 ```bash
 npm test          # runs unit & tracker generator tests
-npm run package   # outputs extpulse-0.1.2.vsix (0 runtime deps)
+npm run package   # outputs extpulse-0.1.3.vsix (0 runtime deps)
 ```
 
-Extensions → `...` → **Install from VSIX…** → `extpulse-0.1.2.vsix`.
+Extensions → `...` → **Install from VSIX…** → `extpulse-0.1.3.vsix`.
+
+## Optional: Read-Only GitHub Token (5,000/hr + Traffic Views/Clones)
+
+GitHub limits anonymous requests to **60/hour** per IP. Adding a read-only fine-grained token raises it to **5,000/hour** and unlocks **14-day Views, Unique Visitors, Clones, and Unique Cloners**:
+
+1. Open [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new).
+2. Name it `ExtPulse Read-Only` and choose an expiration.
+3. Under **Repository access**, pick **All repositories** *(or **Only select repositories** — leaving **Public repositories** selected hides Repository permissions)*.
+4. Under **Repository permissions**, set **Administration:** `Read-only`, **Actions:** `Read-only`, **Metadata:** `Read-only` *(leave Account permissions empty)*.
+5. Generate, copy, click **`Set Token`** in ExtPulse (or run **`ExtPulse: Set Optional GitHub Token (Keychain)`**), paste, and press **Enter**.
+
+Stored strictly in **VS Code `SecretStorage` (OS Keychain)** — never written to `settings.json` or sent to the webview.
 
 ## Support
 

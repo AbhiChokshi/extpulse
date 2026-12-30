@@ -532,7 +532,7 @@
           <button type="button" data-action="importHistory">Import JSON</button>
         </div>
       </div>
-      <div class="muted">Snapshots are stored locally in VS Code <span class="mono">globalState</span> (zero external servers, zero telemetry). ${!state.hasToken ? 'Add an optional GitHub token in OS Keychain for higher API rate limits and 14-day traffic views/clones.' : 'GitHub token is safely stored in OS Keychain.'}</div>
+      <div class="muted">Snapshots are stored locally in VS Code <span class="mono">globalState</span> (zero external servers, zero telemetry). ${!state.hasToken ? 'Add an optional read-only GitHub token in OS Keychain for 5,000/hr limits &amp; 14-day views/clones. <button type="button" data-action="tokenGuide">Token Setup Steps</button> <button type="button" class="primary" data-action="setToken">Set Token</button>' : 'GitHub token is safely stored in OS Keychain.'}</div>
       <div class="table-scroll">
         <table>
           <thead><tr><th>Date (UTC)</th><th class="num">Items</th><th class="num">Combined Reach</th><th class="num">VS Code</th><th class="num">Open VSX</th><th class="num">Stars</th><th class="num">Release DL</th></tr></thead>
@@ -565,7 +565,7 @@
     const rows = filteredItems();
     const rateLimitedCount = rows.filter((m) => m.github && !m.github.ok && /rate limit|403/i.test(m.github.error || '')).length;
     const rateBanner = rateLimitedCount > 0
-      ? `<div class="banner"><span>GitHub API rate limited on ${rateLimitedCount} repo(s) (60/hr anonymous limit). Add a read-only GitHub token to restore Release DL, CI checks &amp; 14-day views/clones.</span><button type="button" class="primary" data-action="setToken">Set Token</button></div>`
+      ? `<div class="banner"><span>GitHub API rate limited on ${rateLimitedCount} repo(s) (60/hr anonymous limit). Add a read-only GitHub token to restore Release DL, CI checks &amp; 14-day views/clones.</span><div class="toolbar"><button type="button" data-action="tokenGuide">Steps</button><button type="button" class="primary" data-action="setToken">Set Token</button></div></div>`
       : '';
     const banner = (state.alerts || []).length
       ? `<div class="banner info"><span>${esc(state.alerts[0].message)}</span><button type="button" data-action="dismissAlerts">Dismiss</button></div>`

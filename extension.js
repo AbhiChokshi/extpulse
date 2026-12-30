@@ -327,6 +327,7 @@ class ExtPulseController {
         case 'detect': return this.detectWorkspaceProjects();
         case 'openFull': return this.openDashboard();
         case 'setToken': return this.setGitHubToken();
+        case 'tokenGuide': return this.openGitHubTokenGuide();
         case 'copyBadges': return this.copyBadges();
         case 'generateTracker': return this.generateTrackerToWorkspace();
         case 'exportJson': return this.exportJson();
@@ -614,17 +615,80 @@ class ExtPulseController {
     }
   }
 
+  async openGitHubTokenGuide() {
+    const md = [
+      '# ExtPulse — Create a Read-Only GitHub Token',
+      '',
+      'Without a token, GitHub allows **60 anonymous API requests/hour** per IP (which hides Release downloads, CI status, and 14-day traffic once exhausted).',
+      '',
+      'A read-only token raises your limit to **5,000/hour** and unlocks **14-day Views, Unique Visitors, Clones, and Unique Cloners**.',
+      '',
+      '## Step-by-Step (Fine-Grained Token — Least Privilege)',
+      '',
+      '1. Open [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new)',
+      '2. Set **Token name** to `ExtPulse Read-Only` and choose an expiration.',
+      '3. Under **Repository access**, select **All repositories** *(or **Only select repositories** and pick the repos you track)*.',
+      '   > **Important:** Do **not** leave **Public repositories** selected — GitHub hides the Repository permissions section in that mode.',
+      '4. Under **Repository permissions**, set:',
+      '   - **Administration:** `Read-only` *(required for 14-day traffic views & clones)*',
+      '   - **Actions:** `Read-only` *(required for latest CI status)*',
+      '   - **Metadata:** `Read-only` *(selected automatically)*',
+      '   - Leave all **Account permissions** empty.',
+      '5. Click **Generate token** and copy the token (`github_pat_...`).',
+      '6. Run **`ExtPulse: Set Optional GitHub Token (Keychain)`** (or click **Set Token**), paste it, and hit **Enter**.',
+      '7. Click **Refresh** (`↻`) to restore Release downloads, CI status, and **100/100 Health**.',
+      '',
+      '## Security',
+      '- Stored strictly in **VS Code `SecretStorage` (your OS Keychain)** — never written to `settings.json`, logs, or the webview.',
+      '- You can delete it anytime via **`ExtPulse: Remove Stored GitHub Token`**.',
+      '',
+    ].join('\n');
+    const doc = await vscode.workspace.openTextDocument({ content: md, language: 'markdown' });
+    await vscode.window.showTextDocument(doc, { preview: false });
+  }
+
   async setGitHubToken() {
+    const choice = await vscode.window.showQuickPick([
+      {
+        label: '$(link-external) Open GitHub & Show Steps',
+        description: 'Recommended — opens github.com/settings/personal-access-tokens/new + setup guide',
+        id: 'open',
+      },
+      {
+        label: '$(key) Paste Existing Token',
+        description: 'Already copied a fine-grained or classic read-only token',
+        id: 'paste',
+      },
+      {
+        label: '$(book) Read Step-by-Step Guide',
+        description: 'Shows exact least-privilege permissions (no browser opened)',
+        id: 'guide',
+      },
+    ], {
+      title: 'ExtPulse: Optional GitHub Token (OS Keychain)',
+      placeHolder: 'Raises limit 60/hr → 5,000/hr & unlocks 14-day Views/Clones',
+    });
+    if (!choice) return;
+    if (choice.id === 'guide') {
+      await this.openGitHubTokenGuide();
+      return;
+    }
+    if (choice.id === 'open') {
+      await this.openGitHubTokenGuide();
+      vscode.env.openExternal(vscode.Uri.parse('https://github.com/settings/personal-access-tokens/new'));
+    }
     const tok = await vscode.window.showInputBox({
-      title: 'ExtPulse: Optional GitHub Token',
-      prompt: 'Stored securely in OS Keychain (SecretStorage). Raises rate limits to 5,000/hr and unlocks 14-day traffic views/clones.',
+      title: 'ExtPulse: Paste Read-Only GitHub Token',
+      prompt: 'Fine-grained: select All/Only select repos → Administration: Read, Actions: Read. Stored safely in OS Keychain (SecretStorage).',
+      placeHolder: 'github_pat_... (press Enter to save, Escape to cancel)',
       password: true,
     });
     if (!tok) return;
     await this.context.secrets.store(SECRET_GH_TOKEN_KEY, tok.trim());
     this.hasToken = true;
     this.broadcast();
-    vscode.window.showInformationMessage('ExtPulse: GitHub token saved securely in OS Keychain.');
+    vscode.window.showInformationMessage('ExtPulse: GitHub token saved securely in OS Keychain. Refreshing now…');
+    await this.refreshAll(false);
   }
 
   async clearGitHubToken() {

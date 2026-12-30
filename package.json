@@ -2,7 +2,7 @@
   "name": "extpulse",
   "displayName": "ExtPulse — Extension & Repo Analytics",
   "description": "Unified live analytics cockpit for VS Code Marketplace, Open VSX Registry, GitHub Repos & Releases, npm, and PyPI. Tracks combined downloads, historical growth deltas, version drift across stores, release .vsix downloads, reviews, publisher health score, watchlist benchmarking, README badges, and exports a daily GitHub Actions tracker.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "abofficial",
   "icon": "media/icon.png",
   "galleryBanner": {

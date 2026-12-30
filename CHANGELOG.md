@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.3
+- **Guided GitHub Token Setup:** Clicking **`Set Token`** (or running `ExtPulse: Set Optional GitHub Token (Keychain)`) now offers a 3-option picker (**Open GitHub & Show Steps**, **Paste Existing Token**, **Read Step-by-Step Guide**), opens a clear in-editor Markdown guide covering the `All/Only select repositories` catch and exact read-only permissions (`Administration: Read`, `Actions: Read`, `Metadata: Read`), and auto-refreshes immediately after saving. Added **`Steps`** button right in the rate-limit banner and **History & Export** tab plus full instructions in `README.md`.
+
 ## 0.1.2
 - **Live Dotted Sparklines & `24h` Intraday Mode:** Added an intraday snapshot ring buffer (`extPulse.intraday`, last 48 real refreshes) so KPI sparklines and extension cards draw real **dotted high/low graphs** (emerald dot on rise, red on dip, interactive hover tooltips) from day 1 instead of flat dashed placeholders. Added **`24h`** range pill in the dashboard header.
 - **Crisp Capsule Progress Bars:** Removed stretched `rx` inside `preserveAspectRatio="none"` SVG milestone bar so progress bars render cleanly at any width.
