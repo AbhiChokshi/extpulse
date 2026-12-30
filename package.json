@@ -1,0 +1,186 @@
+{
+  "name": "extpulse",
+  "displayName": "ExtPulse — Extension & Repo Analytics",
+  "description": "Unified live analytics cockpit for VS Code Marketplace, Open VSX Registry, GitHub Repos & Releases, npm, and PyPI. Tracks combined downloads, historical growth deltas, version drift across stores, release .vsix downloads, reviews, publisher health score, watchlist benchmarking, README badges, and exports a daily GitHub Actions tracker.",
+  "version": "0.1.2",
+  "publisher": "abofficial",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0f172a",
+    "theme": "dark"
+  },
+  "license": "MIT",
+  "sponsor": {
+    "url": "https://github.com/sponsors/AbhiChokshi"
+  },
+  "homepage": "https://github.com/AbhiChokshi/extpulse#readme",
+  "bugs": {
+    "url": "https://github.com/AbhiChokshi/extpulse/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AbhiChokshi/extpulse.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Visualization", "Other"],
+  "keywords": [
+    "analytics",
+    "statistics",
+    "marketplace",
+    "open-vsx",
+    "ovsx",
+    "github",
+    "releases",
+    "downloads",
+    "installs",
+    "telemetry",
+    "dashboard",
+    "publisher",
+    "npm",
+    "pypi",
+    "badges",
+    "cursor",
+    "antigravity",
+    "windsurf",
+    "kiro"
+  ],
+  "activationEvents": [
+    "onView:extPulse.explorerView",
+    "onView:extPulse.scmView",
+    "onView:extPulse.panelView",
+    "onView:extPulse.sidebarView",
+    "onCommand:extPulse.openDashboard",
+    "onCommand:extPulse.refresh",
+    "onCommand:extPulse.addItem",
+    "onCommand:extPulse.discoverPublisher",
+    "onCommand:extPulse.generateTracker",
+    "onCommand:extPulse.movePosition"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "extPulse",
+          "title": "ExtPulse",
+          "icon": "media/icon.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "extPulsePanel",
+          "title": "ExtPulse",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "extPulse.explorerView",
+          "name": "ExtPulse",
+          "contextualTitle": "ExtPulse",
+          "when": "config.extPulse.position == 'explorer'"
+        }
+      ],
+      "scm": [
+        {
+          "type": "webview",
+          "id": "extPulse.scmView",
+          "name": "ExtPulse",
+          "contextualTitle": "ExtPulse",
+          "when": "config.extPulse.position == 'scm'"
+        }
+      ],
+      "extPulsePanel": [
+        {
+          "type": "webview",
+          "id": "extPulse.panelView",
+          "name": "ExtPulse",
+          "when": "config.extPulse.position == 'panel'"
+        }
+      ],
+      "extPulse": [
+        {
+          "type": "webview",
+          "id": "extPulse.sidebarView",
+          "name": "ExtPulse",
+          "when": "config.extPulse.position == 'activitybar'"
+        }
+      ]
+    },
+    "commands": [
+      { "command": "extPulse.openDashboard", "title": "Open Full Dashboard", "category": "ExtPulse", "icon": "$(graph-line)" },
+      { "command": "extPulse.refresh", "title": "Refresh Stats Now", "category": "ExtPulse", "icon": "$(sync)" },
+      { "command": "extPulse.addItem", "title": "Add Extension / Repo / Package", "category": "ExtPulse", "icon": "$(add)" },
+      { "command": "extPulse.discoverPublisher", "title": "Auto-Discover Publisher Extensions", "category": "ExtPulse", "icon": "$(search)" },
+      { "command": "extPulse.detectWorkspace", "title": "Track Current Workspace Project", "category": "ExtPulse", "icon": "$(folder-opened)" },
+      { "command": "extPulse.generateTracker", "title": "Generate GitHub Actions Daily Tracker", "category": "ExtPulse", "icon": "$(github-action)" },
+      { "command": "extPulse.copyBadges", "title": "Copy README Badges Markdown", "category": "ExtPulse", "icon": "$(copy)" },
+      { "command": "extPulse.exportReport", "title": "Export Stats (JSON / CSV / HTML)", "category": "ExtPulse", "icon": "$(export)" },
+      { "command": "extPulse.importHistory", "title": "Import History JSON", "category": "ExtPulse", "icon": "$(cloud-download)" },
+      { "command": "extPulse.setGitHubToken", "title": "Set Optional GitHub Token (Keychain)", "category": "ExtPulse", "icon": "$(key)" },
+      { "command": "extPulse.clearGitHubToken", "title": "Remove Stored GitHub Token", "category": "ExtPulse", "icon": "$(trash)" },
+      { "command": "extPulse.movePosition", "title": "Move Position (Explorer / Panel / Sidebar)", "category": "ExtPulse", "icon": "$(layout)" },
+      { "command": "extPulse.sponsor", "title": "Sponsor on GitHub", "category": "ExtPulse", "icon": "$(heart)" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "extPulse.refresh", "when": "view == extPulse.explorerView || view == extPulse.scmView || view == extPulse.panelView || view == extPulse.sidebarView", "group": "navigation@1" },
+        { "command": "extPulse.addItem", "when": "view == extPulse.explorerView || view == extPulse.scmView || view == extPulse.panelView || view == extPulse.sidebarView", "group": "navigation@2" },
+        { "command": "extPulse.discoverPublisher", "when": "view == extPulse.explorerView || view == extPulse.scmView || view == extPulse.panelView || view == extPulse.sidebarView", "group": "navigation@3" },
+        { "command": "extPulse.openDashboard", "when": "view == extPulse.explorerView || view == extPulse.scmView || view == extPulse.panelView || view == extPulse.sidebarView", "group": "navigation@4" },
+        { "command": "extPulse.detectWorkspace", "when": "view == extPulse.explorerView || view == extPulse.scmView || view == extPulse.panelView || view == extPulse.sidebarView", "group": "1_actions@1" },
+        { "command": "extPulse.generateTracker", "when": "view == extPulse.explorerView || view == extPulse.scmView || view == extPulse.panelView || view == extPulse.sidebarView", "group": "1_actions@2" },
+        { "command": "extPulse.copyBadges", "when": "view == extPulse.explorerView || view == extPulse.scmView || view == extPulse.panelView || view == extPulse.sidebarView", "group": "1_actions@3" },
+        { "command": "extPulse.exportReport", "when": "view == extPulse.explorerView || view == extPulse.scmView || view == extPulse.panelView || view == extPulse.sidebarView", "group": "1_actions@4" },
+        { "command": "extPulse.importHistory", "when": "view == extPulse.explorerView || view == extPulse.scmView || view == extPulse.panelView || view == extPulse.sidebarView", "group": "1_actions@5" },
+        { "command": "extPulse.setGitHubToken", "when": "view == extPulse.explorerView || view == extPulse.scmView || view == extPulse.panelView || view == extPulse.sidebarView", "group": "2_config@1" },
+        { "command": "extPulse.movePosition", "when": "view == extPulse.explorerView || view == extPulse.scmView || view == extPulse.panelView || view == extPulse.sidebarView", "group": "2_config@2" },
+        { "command": "extPulse.sponsor", "when": "view == extPulse.explorerView || view == extPulse.scmView || view == extPulse.panelView || view == extPulse.sidebarView", "group": "3_support@1" }
+      ]
+    },
+    "configuration": {
+      "title": "ExtPulse",
+      "properties": {
+        "extPulse.position": {
+          "type": "string",
+          "enum": ["activitybar", "explorer", "scm", "panel"],
+          "default": "activitybar",
+          "description": "Where the ExtPulse sidebar lives: dedicated Activity Bar tab, Explorer, Source Control, or Bottom Panel."
+        },
+        "extPulse.refreshMinutes": {
+          "type": "number",
+          "default": 30,
+          "minimum": 0,
+          "maximum": 1440,
+          "description": "Auto-refresh interval in minutes (0 disables automatic polling)."
+        },
+        "extPulse.historyDays": {
+          "type": "number",
+          "default": 365,
+          "minimum": 7,
+          "maximum": 1095,
+          "description": "Days of local historical snapshots retained inside VS Code globalState."
+        },
+        "extPulse.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show combined downloads, stars, and version drift status chip in the status bar."
+        },
+        "extPulse.milestoneAlerts": {
+          "type": "boolean",
+          "default": true,
+          "description": "Notify gently when an owned extension hits a download milestone, drifts across stores, or receives a new review."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "package": "npx --yes @vscode/vsce package --no-dependencies"
+  }
+}
