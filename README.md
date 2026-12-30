@@ -4,7 +4,7 @@
 
 **One unified, zero-dependency analytics cockpit for VS Code Marketplace, Open VSX Registry, GitHub Repos & Releases, npm, and PyPI — with local historical snapshots, version drift radar, publisher health score, README badge generator, and a 1-click daily GitHub Actions tracker.**
 
-[![Version](https://img.shields.io/badge/version-0.1.0-38bdf8.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.2-38bdf8.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 [![Deps](https://img.shields.io/badge/deps-0-brightgreen.svg)](package.json)
 [![IDEs](https://img.shields.io/badge/IDEs-VS%20Code%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Kiro-a78bfa.svg)](#install)
@@ -42,10 +42,10 @@ Publisher stats are scattered across five different dashboards — VS Code Marke
 
 ```bash
 npm test          # runs unit & tracker generator tests
-npm run package   # outputs extpulse-0.1.0.vsix (0 runtime deps)
+npm run package   # outputs extpulse-0.1.2.vsix (0 runtime deps)
 ```
 
-Extensions → `...` → **Install from VSIX…** → `extpulse-0.1.0.vsix` (works on VS Code, Antigravity IDE, Cursor, Windsurf, Kiro, and VSCodium).
+Extensions → `...` → **Install from VSIX…** → `extpulse-0.1.2.vsix` (works on VS Code, Antigravity IDE, Cursor, Windsurf, Kiro, and VSCodium).
 
 ## Support
 
