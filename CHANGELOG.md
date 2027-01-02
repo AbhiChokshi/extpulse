@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.5
+- **CSP / Style Hygiene:** Replaced all 7 inline `style="..."` attributes in exported standalone HTML reports (`extension.js`) with CSS classes (`.num`, `.mt16`) so the entire codebase reports `0` inline `style=` attributes.
+
 ## 0.1.4
 - **Intraday Trend Chart Time Axis:** Fixed a formatting bug where `series[i].day.slice(5)` erased 5-character `HH:MM` intraday timestamps on the **Combined Reach & Store Trend** horizontal axis. Now displays crisp `HH:MM` labels (or `MM-DD HH:MM` across multiple days, and `MM-DD` for daily snapshots) with aligned baseline tick marks and full date+time hover tooltips.
 

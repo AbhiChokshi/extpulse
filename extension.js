@@ -51,12 +51,12 @@ function buildStandaloneHtmlReport(payload) {
   const rows = (payload.metrics || []).map((m) => `<tr>
     <td><strong>${escapeHtml(m.label)}</strong><br/><small>${escapeHtml(m.id)}</small></td>
     <td>${escapeHtml(m.kind)}</td>
-    <td style="text-align:right"><strong>${fmt(m.summary.totalReach)}</strong></td>
-    <td style="text-align:right">${fmt(m.summary.msReach)}</td>
-    <td style="text-align:right">${fmt(m.summary.ovDownloads)}</td>
-    <td style="text-align:right">${fmt(m.summary.ghStars)}</td>
-    <td style="text-align:right">${fmt(m.summary.ghReleaseDl)}</td>
-    <td style="text-align:right">${m.health.score} (${m.health.grade})</td>
+    <td class="num"><strong>${fmt(m.summary.totalReach)}</strong></td>
+    <td class="num">${fmt(m.summary.msReach)}</td>
+    <td class="num">${fmt(m.summary.ovDownloads)}</td>
+    <td class="num">${fmt(m.summary.ghStars)}</td>
+    <td class="num">${fmt(m.summary.ghReleaseDl)}</td>
+    <td class="num">${m.health.score} (${m.health.grade})</td>
     <td>${escapeHtml(m.drift.label)}</td>
   </tr>`).join('');
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -65,7 +65,7 @@ function buildStandaloneHtmlReport(payload) {
   h1{margin:0 0 6px}small,.muted{color:#94a3b8}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
   .card{background:#1b2336;border:1px solid #334155;border-radius:8px;padding:14px}.val{font-size:24px;font-weight:700;margin-top:4px}
   table{width:100%;border-collapse:collapse;background:#1b2336;border:1px solid #334155;border-radius:8px;overflow:hidden}
-  th,td{padding:10px 12px;border-bottom:1px solid #263248;font-size:13px;text-align:left}th{color:#94a3b8;font-size:11px;text-transform:uppercase}</style></head>
+  th,td{padding:10px 12px;border-bottom:1px solid #263248;font-size:13px;text-align:left}th{color:#94a3b8;font-size:11px;text-transform:uppercase}.num{text-align:right}.mt16{margin-top:16px}</style></head>
   <body><h1>ExtPulse Report</h1><div class="muted">Generated ${escapeHtml(payload.lastUpdated)}</div>
   <div class="kpis">
     <div class="card"><div class="muted">Combined Reach</div><div class="val">${fmt(payload.summary.totalReach)}</div></div>
@@ -74,7 +74,7 @@ function buildStandaloneHtmlReport(payload) {
     <div class="card"><div class="muted">GitHub Stars</div><div class="val">${fmt(payload.summary.ghStars)}</div></div>
   </div>
   <table><thead><tr><th>Project</th><th>Kind</th><th>Reach</th><th>VS Code</th><th>Open VSX</th><th>Stars</th><th>Rel DL</th><th>Health</th><th>Sync</th></tr></thead><tbody>${rows}</tbody></table>
-  <p class="muted" style="margin-top:16px">Exported offline by ExtPulse.</p></body></html>`;
+  <p class="muted mt16">Exported offline by ExtPulse.</p></body></html>`;
 }
 
 class ExtPulseController {
