@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="498" viewBox="0 0 820 498" role="img" aria-label="3 stores, 1 cockpit. ExtPulse fixes drift &amp; bloat.">
+  <defs>
+    <linearGradient id="g-extpulse" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="glow-g-extpulse" cx="85%" cy="10%" r="55%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0e1419" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="818.5" height="496.5" rx="16" fill="#0e1419" stroke="#21303b" stroke-width="1.5"/>
+  <rect x="1" y="1" width="818" height="496" rx="16" fill="url(#glow-g-extpulse)"/>
+
+  <!-- Eyebrow -->
+  <text x="36" y="42" fill="#8b93a6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4">BENCHMARK · ANALYTICS &amp; CSP · V0.1.5 VS V0.1.3</text>
+
+  <!-- Headline -->
+  <text x="36" y="80" fill="#f3f5f9" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="800">3 stores, 1 cockpit. <tspan fill="url(#g-extpulse)">ExtPulse</tspan> fixes drift &amp; bloat.</text>
+  <line x1="36" y1="106" x2="784" y2="106" stroke="#21303b" stroke-width="1"/>
+  <text x="240" y="130" fill="#6f7788" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.8">BASELINE VS MEASURED RESULT</text>
+
+  <!-- Row: Portals to check (4 exts) -->
+  <text x="36" y="168" fill="#e6e9f0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600">Portals to check (4 exts)</text>
+  <text x="36" y="184" fill="#7f8796" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">VS Code + Open VSX + GH</text>
+  <rect x="240" y="150" width="390" height="15" rx="4" fill="#1e222b" opacity="0.65"/>
+  <rect x="240" y="150" width="390" height="15" rx="4" fill="#525663"/>
+  <text x="640" y="162" fill="#9aa1b0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">12 tabs</text>
+  <rect x="240" y="171" width="390" height="17" rx="4" fill="#1e222b" opacity="0.65"/>
+  <rect x="240" y="171" width="33" height="17" rx="4" fill="url(#g-extpulse)"/>
+  <text x="283" y="184" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">1 view · -92%</text>
+  <!-- Row: Intraday HH:MM labels -->
+  <text x="36" y="230" fill="#e6e9f0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600">Intraday HH:MM labels</text>
+  <text x="36" y="246" fill="#7f8796" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Trend chart bottom axis</text>
+  <rect x="240" y="212" width="390" height="15" rx="4" fill="#1e222b" opacity="0.65"/>
+  <rect x="240" y="212" width="4" height="15" rx="4" fill="#525663"/>
+  <text x="254" y="224" fill="#9aa1b0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">0/5 shown</text>
+  <rect x="240" y="233" width="390" height="17" rx="4" fill="#1e222b" opacity="0.65"/>
+  <rect x="240" y="233" width="390" height="17" rx="4" fill="url(#g-extpulse)"/>
+  <text x="640" y="246" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">5/5 shown · +100%</text>
+  <!-- Row: Export inline style= -->
+  <text x="36" y="292" fill="#e6e9f0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600">Export inline style=</text>
+  <text x="36" y="308" fill="#7f8796" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Standalone HTML report</text>
+  <rect x="240" y="274" width="390" height="15" rx="4" fill="#1e222b" opacity="0.65"/>
+  <rect x="240" y="274" width="390" height="15" rx="4" fill="#525663"/>
+  <text x="640" y="286" fill="#9aa1b0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">7 attrs</text>
+  <rect x="240" y="295" width="390" height="17" rx="4" fill="#1e222b" opacity="0.65"/>
+  <rect x="240" y="295" width="4" height="17" rx="4" fill="url(#g-extpulse)"/>
+  <text x="254" y="308" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">0 attrs · -100%</text>
+
+  <!-- Legend -->
+  <rect x="36" y="352" width="11" height="11" rx="3" fill="#525663"/>
+  <text x="53" y="361" fill="#9aa1b0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Manual portals / v0.1.3</text>
+  <rect x="260" y="352" width="11" height="11" rx="3" fill="url(#g-extpulse)"/>
+  <text x="277" y="361" fill="#e6e9f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">ExtPulse v0.1.5</text>
+
+  <rect x="36" y="390" width="238" height="56" rx="10" fill="#161a23" stroke="#21303b" stroke-width="1"/>
+  <text x="52" y="416" fill="url(#g-extpulse)" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="800">0.08 ms</text>
+  <text x="52" y="434" fill="#8f96a6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">median score &amp; drift</text>
+  <rect x="290" y="390" width="238" height="56" rx="10" fill="#161a23" stroke="#21303b" stroke-width="1"/>
+  <text x="306" y="416" fill="url(#g-extpulse)" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="800">3→1</text>
+  <text x="306" y="434" fill="#8f96a6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">stores unified</text>
+  <rect x="544" y="390" width="238" height="56" rx="10" fill="#161a23" stroke="#21303b" stroke-width="1"/>
+  <text x="560" y="416" fill="url(#g-extpulse)" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="800">0</text>
+  <text x="560" y="434" fill="#8f96a6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">inline styles</text>
+
+  <!-- Methodology footnote -->
+  <text x="36" y="476" fill="#747b8c" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Median of 5 runs on Node v24.22.1. Intraday regression verified against v0.1.3 (ff88941) .slice(5) bug.</text>
+</svg>

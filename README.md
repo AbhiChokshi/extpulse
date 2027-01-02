@@ -16,6 +16,11 @@
 
 ---
 
+
+## Benchmarks
+
+![ExtPulse Sandbox Benchmark Comparison](media/benchmark.svg)
+
 ## Why ExtPulse?
 
 Publisher stats are scattered across five different dashboards — VS Code Marketplace, Open VSX, GitHub Releases, npm, and PyPI — with no single view showing whether your versions are in sync or how your combined reach is actually growing.
