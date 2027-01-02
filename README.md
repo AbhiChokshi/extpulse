@@ -19,7 +19,7 @@
 
 ## Benchmarks
 
-![ExtPulse Sandbox Benchmark Comparison](media/benchmark.svg)
+![ExtPulse Sandbox Benchmark Comparison](media/benchmark.png)
 
 ## Why ExtPulse?
 
